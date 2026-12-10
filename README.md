@@ -17,27 +17,183 @@ C프로그래밍 기말 프로젝트 - 커피 자판기
   - `int checkOption(char a[])`: 추가 옵션(`시럽`, `설탕`, `0`)을 판별하여 `0~2`, 잘못된 입력은 `3`을 반환합니다.
   - `int checkSize(char a[])`: 컵 크기(`라지`, `스몰`)를 판별하여 `0~1`, 잘못된 입력은 `2`를 반환합니다.
 - **실행 흐름**: `메뉴 선택` → `온도 선택` → `추가 옵션 선택` → `컵 크기 선택` → `최종 주문 결과 출력` 순서로 진행되며, 각 단계는 유효한 값이 입력될 때까지 무한 루프를 돕니다.
-- 프로그램 구현
+- ## 4.프로그램 구현
 사용자 입력의 유효성을 단계별로 판별하기 위해 메뉴(`checkCoffee`), 온도(`checkTemperature`), 추가 옵션(`checkOption`), 컵 크기(`checkSize`) 검증 함수를 각각 정의하고, `main` 함수에서는 각 단계마다 `while(1)` 무한 루프를 배치해 올바른 값이 입력될 때까지 반복 안내하도록 구현했습니다. 또한 `'카페 라떼'`, `'바닐라 라떼'`와 같이 공백이 포함된 메뉴명을 정상적으로 입력받기 위해 `scanf("%[^\n]", coffee);` 서식 지정자를 활용했습니다.
 
 ```c
+#include <stdio.h>
+#include <string.h>
+int checkCoffee(char a[]) {
+    if (strcmp(a,"아메리카노") == 0) {
+        return 0;
+    }
+    else if (strcmp(a,"카페 라떼") == 0) {
+        return 1;
+    }
+    else if (strcmp(a,"바닐라 라떼") == 0) {
+        return 2;
+    }
+    else if (strcmp(a,"카라멜 마끼아또") == 0) {
+        return 3;
+    }
+    else if (strcmp(a,"카페 모카") == 0) {
+        return 4;
+    }
+    else {
+        return 5;
+    }
+}
+
+int checkTemperature(char a[]) {
+    if (strcmp(a,"핫") == 0) {
+        return 0;
+    }
+    else if (strcmp(a,"아이스") == 0) {
+        return 1;
+    }
+    else {
+        return 2;
+    }
+}
+
+int checkOption(char a[]) {
+    if (strcmp(a,"시럽") == 0) {
+        return 0;
+    }
+    else if (strcmp(a,"설탕") == 0) {
+        return 1;
+    }
+    else if (strcmp(a,"0") == 0) {
+        return 2;
+    }
+    else {
+        return 3;
+    }
+}
+
+int checkSize(char a[]) {
+    if (strcmp(a,"라지") == 0) {
+        return 0;
+    }
+    else if (strcmp(a,"스몰") == 0) {
+        return 1;
+    }
+    else {
+        return 2;
+    }
+}
+
 int main(void) {
-    char coffee[50];
-    char temperature[20];
-    char option[20];
-    char size[20];
+    char coffee[30];
+    char temperature[30];
+    char option[30];
+    char size[30];
 
     while (1) {
         printf("무엇을 주문하시겠습니까?\n");
         printf("-아메리카노\n-카페 라떼\n-바닐라 라떼\n-카라멜 마끼아또\n-카페 모카\n");
-        scanf("%[^\n]", coffee);
+        scanf("%[^\n]",coffee);
 
         if (checkCoffee(coffee) == 0) {
             printf("아메리카노로 선택되었습니다.\n");
             break;
         }
-        // ... (중략: 나머지 메뉴 분기 및 예외 처리) ...
+        else if (checkCoffee(coffee) == 1) {
+            printf("카페 라떼로 선택되었습니다.\n");
+            break;
+        }
+        else if (checkCoffee(coffee) == 2) {
+            printf("바닐라 라떼로 선택되었습니다.\n");
+            break;
+        }
+        else if (checkCoffee(coffee) == 3) {
+            printf("카라멜 마끼아또로 선택되었습니다.\n");
+            break;
+        }
+        else if (checkCoffee(coffee) == 4) {
+            printf("카페 모카로 선택되었습니다.\n");
+            break;
+        }
+        else if (checkCoffee(coffee) == 5) {
+            printf("잘못된 입력입니다.\n");
+            printf("메뉴에 있는 커피로 다시 선택해 주세요.\n");
+            printf("\n");
+        }
+
     }
-    // ... (중략: 온도, 옵션, 컵 크기 선택 루프 및 최종 주문 내역 출력) ...
+
+    while (1) {
+        printf("핫으로 드시겠습니까? 아이스로 드시겠습니까?\n");
+        printf ("'핫' 또는 '아이스'를 입력해 주세요.\n");
+        scanf("%s",temperature);
+
+        if (checkTemperature(temperature) == 0) {
+            printf("핫으로 선택되었습니다.\n");
+            break;
+        }
+        else if (checkTemperature(temperature) == 1) {
+            printf("아이스로 선택되었습니다.\n");
+            break;
+        }
+        else if (checkTemperature(temperature) == 2) {
+            printf("잘못된 입력입니다.\n");
+            printf("'핫' 또는 '아이스'로 다시 선택해 주세요.\n");
+            printf("\n");
+        }
+    }
+
+    while (1) {
+        printf("시럽이나 설탕을 추가하시고 싶으시면 '시럽','설탕'을 입력해 주세요.\n");
+        printf("추가하지 않으시려면 '0'을 입력해 주세요.\n");
+        scanf("%s",option);
+
+        if (checkOption(option) == 0) {
+            printf("시럽이 추가되었습니다.\n");
+            break;
+        }
+        else if (checkOption(option) == 1) {
+            printf("설탕이 추가되었습니다.\n");
+            break;
+        }
+        else if (checkOption(option) == 2) {
+            printf("아무것도 추가되지 않았습니다.\n");
+            break;
+        }
+        else if (checkOption(option) == 3) {
+            printf("잘못된 입력입니다.\n");
+            printf("'시럽','설탕','0'으로 다시 선택해 주세요.\n");
+            printf("\n");
+        }
+    }
+
+    while (1) {
+        printf("컵 크기를 선택해 주세요.\n");
+        printf("'라지' 또는 '스몰'을 입력해 주세요.\n");
+        scanf("%s",size);
+
+        if (checkSize(size) == 0) {
+            printf("라지로 선택되었습니다.\n");
+            break;
+        }
+        else if (checkSize(size) == 1) {
+            printf("스몰로 선택되었습니다.\n");
+            break;
+        }
+        else if (checkSize(size) == 2) {
+            printf("잘못된 입력입니다.\n");
+            printf("'라지' 또는 '스몰'로 다시 선택해 주세요.\n");
+            printf("\n");
+        }
+    }
+
+    printf("\n");
+    if (checkOption(option) == 2) {
+        printf("%s %s %s사이즈 하나 나왔습니다.\n",temperature,coffee,size);
+    }
+    else {
+        printf("%s추가한 %s %s %s사이즈 하나 나왔습니다.\n",option,temperature,coffee,size);
+    }
+
     return 0;
 }
+## 5. 프로그램의 동작과 결과
