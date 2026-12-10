@@ -199,5 +199,11 @@ int main(void) {
 ```
 
 ## 5. 프로그램의 동작과 결과
+<img width="1902" height="1125" alt="image" src="https://github.com/user-attachments/assets/a25e5b01-aa4d-4f6e-864f-8e39333c6f6d" />
+<img width="1902" height="1125" alt="image" src="https://github.com/user-attachments/assets/17883d07-f272-4c04-b694-6a53a6746036" />
+<img width="1902" height="1125" alt="image" src="https://github.com/user-attachments/assets/5e140374-cdb3-4c08-b42d-098a42f75159" />
+
+
+
 <img width="1902" height="1125" alt="image" src="https://github.com/user-attachments/assets/2938df8f-c700-48cb-9a19-3e5855476ae4" />
 
