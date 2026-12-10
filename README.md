@@ -199,4 +199,5 @@ int main(void) {
 ```
 
 ## 5. 프로그램의 동작과 결과
+<img width="1902" height="1125" alt="image" src="https://github.com/user-attachments/assets/2938df8f-c700-48cb-9a19-3e5855476ae4" />
 
